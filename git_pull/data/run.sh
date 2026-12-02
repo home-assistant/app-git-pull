@@ -47,7 +47,8 @@ function git-clone {
     # wipe the existing configuration.
     CLONE_DIR=$(mktemp -d "/tmp/git-pull-clone.XXXXXX") || bashio::exit.nok "[Error] Creation of temporary clone directory failed"
     # mktemp always creates 0700; use the mode of /config so the copy below keeps it
-    chmod --reference=/config "$CLONE_DIR" || bashio::exit.nok "[Error] Setting mode of temporary clone directory failed"
+    # BusyBox chmod has no --reference, so read the mode of /config with stat.
+    chmod "$(stat -c '%a' /config)" "$CLONE_DIR" || bashio::exit.nok "[Error] Setting mode of temporary clone directory failed"
     bashio::log.info "[Info] Start git clone"
     if ! git clone "$REPOSITORY" "$CLONE_DIR"; then
         rm -rf "$CLONE_DIR"
