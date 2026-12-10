@@ -49,3 +49,4 @@ schema:
     active: bool
     interval: int
 startup: services
+supervisor_api_tcp: false
